@@ -1,7 +1,9 @@
 package dev.friendlyfish.chatformattingforge;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.ServerChatEvent;
+import net.minecraftforge.event.entity.player.AnvilRepairEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -10,16 +12,21 @@ public class InterceptChatAndReplace {
 
     @SubscribeEvent
     public static void onServerChat(ServerChatEvent event) {
-        // Get the original message
         Component originalMessageComponent = event.getMessage();
 
-        // Example modification: replace "foo" with "bar"
         String originalMessageString = originalMessageComponent.getString();
         String modifiedlMessageString = replaceAmpersand(originalMessageString);
 
-
         event.setMessage(Component.literal(modifiedlMessageString));
     }
+
+    @SubscribeEvent
+    public static void onAnvilRepair(AnvilRepairEvent event){
+        ItemStack output = event.getOutput();
+        String originalName = output.getHoverName().getString();
+        output.setHoverName(Component.literal(replaceAmpersand(originalName)));
+    }
+
     private static final char[] ALLOWED_CHARS = {'0','1','2','3','4','5','6','7','8','0','9',
             'a','b','c','d','e','f',
             'k','l','m','n','o','r'}; // example
